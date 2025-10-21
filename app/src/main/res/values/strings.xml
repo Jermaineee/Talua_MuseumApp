@@ -1,4 +1,12 @@
 <resources>
     <string name="app_name">Talua_Lab3</string>
     <string name="title_activity_lab4">Lab4</string>
+    
+    <!-- Museum App Strings -->
+    <string name="explore_renaissance_title">Explore the art of Renaissance</string>
+    <string name="search_placeholder">Type to search...</string>
+    <string name="artists_tab">Artists</string>
+    <string name="artworks_tab">Artworks</string>
+    <string name="lady_ermine_title">Lady Ermine</string>
+    <string name="lady_ermine_location">c. 1490 St. Milan, Italy</string>
 </resources>

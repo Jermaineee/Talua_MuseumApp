@@ -20,7 +20,7 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.foundation.layout.statusBarsPadding
 
 @Composable
-fun ExploreScreen(onBackClick: () -> Unit, onTicketingClick: () -> Unit) {
+fun ExploreScreen(onBackClick: () -> Unit, onTicketingClick: () -> Unit, onArtistsClick: () -> Unit) {
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -104,7 +104,7 @@ fun ExploreScreen(onBackClick: () -> Unit, onTicketingClick: () -> Unit) {
 
                     // Visit Gallery Button
                     Button(
-                        onClick = { /* TODO: gallery details */ },
+                        onClick = { /* TODO: Implement gallery details navigation */ },
                         modifier = Modifier
                             .fillMaxWidth()
                             .height(46.dp),
@@ -112,6 +112,20 @@ fun ExploreScreen(onBackClick: () -> Unit, onTicketingClick: () -> Unit) {
                         shape = RoundedCornerShape(8.dp)
                     ) {
                         Text("Visit Gallery", color = Color.Black, fontWeight = FontWeight.Bold, fontSize = 15.sp)
+                    }
+                    
+                    Spacer(modifier = Modifier.height(8.dp))
+                    
+                    // Artists Button
+                    Button(
+                        onClick = { onArtistsClick() },
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(46.dp),
+                        colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF4CAF50)),
+                        shape = RoundedCornerShape(8.dp)
+                    ) {
+                        Text("Explore Artists", color = Color.White, fontWeight = FontWeight.Bold, fontSize = 15.sp)
                     }
                 }
             }

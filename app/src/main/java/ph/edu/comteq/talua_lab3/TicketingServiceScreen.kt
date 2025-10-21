@@ -1,7 +1,5 @@
 package ph.edu.comteq.talua_lab3
 
-import android.os.Build
-import androidx.annotation.RequiresApi
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -41,10 +39,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import java.time.Instant
-import java.time.Duration
-
-@RequiresApi(Build.VERSION_CODES.O)
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun TicketingServiceScreen(onBackClick: () -> Unit) {
@@ -53,13 +47,15 @@ fun TicketingServiceScreen(onBackClick: () -> Unit) {
     val generalTicketPrice = 500
     val totalPrice = (generalAdmissionCount * generalTicketPrice)
 
+    val currentTimeMillis = System.currentTimeMillis()
+    val twoDaysFromNow = currentTimeMillis + (2 * 24 * 60 * 60 * 1000L)
+    val oneDayFromNow = currentTimeMillis + (24 * 60 * 60 * 1000L)
+
     val datePickerState = rememberDatePickerState(
-        initialSelectedDateMillis = Instant.now()
-            .plus(Duration.ofDays(2)).toEpochMilli(),
+        initialSelectedDateMillis = twoDaysFromNow,
         selectableDates = object: SelectableDates {
             override fun isSelectableDate(utcTimeMillis: Long): Boolean {
-                return utcTimeMillis >= Instant.now()
-                    .plus(Duration.ofDays(1)).toEpochMilli()
+                return utcTimeMillis >= oneDayFromNow
             }
         }
     )
@@ -330,7 +326,7 @@ fun TicketingServiceScreen(onBackClick: () -> Unit) {
             )
             Button(
                 modifier = Modifier.padding(5.dp),
-                onClick = { /* TODO */ },
+                onClick = { /* TODO: Implement checkout functionality */ },
                 colors = ButtonDefaults.buttonColors(containerColor = Color.Black)
             ) {
                 Text(
